@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/publicAssets";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 const TRACK_HISTORY_KEY = "radio-zigomar-track-history";
@@ -7,7 +8,7 @@ const METADATA_URL =
   "https://api.zeno.fm/mounts/metadata/subscribe/t6arvo56ldlvv";
 
 // Image de secours déjà disponible sur le site Radio Zigomar.
-const DEFAULT_COVER = "/manus-storage/zigomar-fm-official-logo_b96cd22a.jpg";
+const DEFAULT_COVER = publicAsset("assets/zigomar-logo.jpg");
 
 // Les pochettes sont servies directement par GitHub Pages.
 // Remplacer un fichier dans le dépôt, sans modifier son nom ni son emplacement,

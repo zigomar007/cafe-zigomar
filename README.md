@@ -10,24 +10,36 @@ Projet complet de Radio Zigomar : site public, lecteur radio persistant, métado
 - Pages d’accueil, contact, administration et Le Bistrot de Zigomar.
 - Backend tRPC, authentification et persistance des messages de contact.
 
-## Développement local
+## Deux modes de déploiement
+
+### Version complète avec backend
 
 Prérequis : Node.js 20+, pnpm et les variables d’environnement du projet.
+
+Le dépôt conserve l’application complète : frontend React, serveur Node.js/Express/tRPC, Drizzle et schéma MySQL/TiDB. GitHub est adapté pour héberger le code source et GitHub Pages pour des fichiers statiques, mais GitHub Pages ne lance pas le serveur Node.js et ne fournit pas la base de données. La version complète doit donc être déployée sur un hébergeur compatible avec Node.js, MySQL/TiDB et les variables d’environnement du projet.
 
 ```bash
 pnpm install
 pnpm dev
-```
-
-Vérifications :
-
-```bash
 pnpm check
 pnpm test
 pnpm build
 ```
 
-Le projet complet utilise un backend Node.js et une base MySQL/TiDB. Il ne peut donc pas fonctionner uniquement comme un site GitHub Pages statique. Le dépôt GitHub contient le code source et les pochettes ; le déploiement applicatif reste à effectuer sur un hébergeur compatible avec le backend et les variables d’environnement.
+### Version frontend statique GitHub Pages
+
+Le workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) construit et publie automatiquement le frontend à chaque push sur `main`. Il utilise `VITE_STATIC_SITE=true`, la base `/cafe-zigomar/`, le routage hash et les assets locaux de `client/public/assets/`.
+
+Pour reproduire le build localement :
+
+```bash
+pnpm install
+pnpm build:static
+```
+
+La page publique, le lecteur radio, les métadonnées disponibles côté navigateur, l’historique local, les pochettes et la page `Le Bistrot` restent utilisables dans ce mode. Le formulaire de contact persistant, l’authentification et l’administration nécessitent la version backend ; la route statique `/admin` affiche donc une information explicative au lieu d’appeler tRPC.
+
+Dans les réglages du dépôt GitHub, sélectionner **Settings → Pages → GitHub Actions** comme source de publication. L’adresse attendue est ensuite : `https://zigomar007.github.io/cafe-zigomar/`.
 
 ## Pochettes
 

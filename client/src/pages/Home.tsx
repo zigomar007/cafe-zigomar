@@ -1,4 +1,4 @@
-import { useAuth } from "@/_core/hooks/useAuth";
+import { publicAsset } from "@/lib/publicAssets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,14 +18,9 @@ import { Link } from "wouter";
  */
 
 export default function Home() {
-  // The useAuth hook provides authentication state.
-  // To implement login/logout, call logout(), or start login from an event
-  // handler: onClick={() => startLogin()} (imported from "@/const"). Never call
-  // startLogin() during render (no href={startLogin()}) — it mints a one-time
-  // nonce cookie and must run only at the moment of navigation.
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
   const { openPlayer } = useRadioPlayer();
   const contactMutation = trpc.contact.submit.useMutation();
+  const isStaticSite = import.meta.env.VITE_STATIC_SITE === "true";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -46,6 +41,10 @@ export default function Home() {
       toast.error("Veuillez remplir tous les champs");
       return;
     }
+    if (isStaticSite) {
+      toast.info("Le formulaire persistant est disponible sur la version complète du site.");
+      return;
+    }
     try {
       await contactMutation.mutateAsync(formData);
       toast.success("Message envoyé ! Merci de nous avoir contactés.");
@@ -62,7 +61,7 @@ export default function Home() {
         <div className="container flex items-center justify-between py-4">
           <div className="flex items-center gap-3">
             <img
-              src="/manus-storage/zigomar-fm-official-logo_b96cd22a.jpg"
+              src={publicAsset("assets/zigomar-logo.jpg")}
               alt="Radio Zigomar Logo"
               className="h-12 w-12 rounded-full object-cover ring-1 ring-primary/50"
             />
@@ -106,7 +105,7 @@ export default function Home() {
       <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-background">
         <div className="absolute inset-0 -z-10">
           <img
-            src="/manus-storage/zigomar-facebook-video_c54cc0d1.jpg"
+            src={publicAsset("assets/zigomar-facebook.jpg")}
             alt="Visuel officiel Radio Zigomar FM"
             className="w-full h-full object-cover opacity-35"
           />
@@ -147,7 +146,7 @@ export default function Home() {
               <div className="relative rounded-full border border-primary/40 bg-background/80 p-5 shadow-2xl shadow-black/40">
                 <div className="absolute -inset-5 rounded-full border border-accent/25 rotate-6" />
                 <img
-                  src="/manus-storage/zigomar-fm-official-logo_b96cd22a.jpg"
+                  src={publicAsset("assets/zigomar-logo.jpg")}
                   alt="Logo officiel Zigomar FM"
                   className="relative h-72 w-72 rounded-full object-cover"
                 />
@@ -231,7 +230,7 @@ export default function Home() {
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl blur-2xl" />
                 <img
-                  src="/manus-storage/zigomar-fm-official-logo_b96cd22a.jpg"
+                  src={publicAsset("assets/zigomar-logo.jpg")}
                   alt="Logo officiel Radio Zigomar FM"
                   className="relative w-full max-w-md mx-auto rounded-full"
                 />
@@ -389,7 +388,7 @@ export default function Home() {
             className="mt-8 grid md:grid-cols-[240px_1fr] overflow-hidden rounded-2xl border border-border bg-card transition-transform hover:-translate-y-1"
           >
             <img
-              src="/manus-storage/zigomar-facebook-video_c54cc0d1.jpg"
+              src={publicAsset("assets/zigomar-facebook.jpg")}
               alt="Vidéo officielle Radio Zigomar FM sur Facebook"
               className="h-full min-h-44 w-full object-cover"
             />

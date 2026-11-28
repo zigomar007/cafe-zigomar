@@ -1,25 +1,30 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Router as WouterRouter, Switch } from "wouter";
+import { useHashLocation } from "wouter/use-hash-location";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { RadioPlayerProvider } from "./components/RadioPlayer";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Admin from "./pages/Admin";
 import Bistrot from "./pages/Bistrot";
 import Home from "./pages/Home";
+import StaticAdmin from "./pages/StaticAdmin";
+import { isStaticSite } from "./lib/publicAssets";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
+    <WouterRouter hook={isStaticSite ? useHashLocation : undefined}>
+      <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/bistrot"} component={Bistrot} />
-      <Route path={"/admin"} component={Admin} />
+      <Route path={"/admin"} component={isStaticSite ? StaticAdmin : Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </WouterRouter>
   );
 }
 

@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/publicAssets";
 import { useRadioPlayer } from "@/components/RadioPlayer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, BookOpen, Coffee, ExternalLink, MapPin, Play, Sparkles, Users } from "lucide-react";
@@ -5,14 +6,14 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const characters = [
-  { name: "زيقومار", latin: "Zigomar", role: "Le patron du café", note: "Le centre de gravité du quartier et de ses histoires.", bio: "Zigomar tient son café comme on tient une petite république : avec une mémoire précise, un sens aigu de l’hospitalité et une règle tacite, celle de laisser chacun finir son histoire. Il connaît les familles, les habitudes et les silences. Son autorité n’est jamais spectaculaire ; elle passe par un regard, un verre de thé posé au bon moment ou une phrase qui remet tout le monde autour de la même table.", portrait: "/manus-storage/cafe-jean_1c0d1a98.webp", portraitAlt: "Visuel d’ambiance du café de Zigomar" },
-  { name: "protagoniste", latin: "Le protagoniste", role: "Le regard qui arrive", note: "Un personnage-passeur pour entrer dans la vie de la communauté.", bio: "Le protagoniste découvre la houma par le café et comprend vite qu’il n’existe pas de simple spectateur. Chaque question ouvre une porte, chaque maladresse devient une aventure. Son regard permet au public d’entrer dans ce monde sans l’expliquer lourdement : il écoute, observe, se trompe parfois et finit par trouver sa place parmi les habitués.", portrait: "/manus-storage/old-photo_06b62de2.jpg", portraitAlt: "Image de mémoire pour le protagoniste" },
-  { name: "حوسين", latin: "Houssin", role: "Le serveur", note: "Il connaît les habitudes, les secrets et les commandes de chacun.", bio: "Houssin est le premier à entendre les nouvelles et le dernier à oublier une commande. Il traverse la salle avec son plateau, son humour rapide et une capacité presque magique à apparaître au moment où une conversation devient intéressante. Il sait qui se dispute, qui revient et qui prétend ne pas écouter.", portrait: "/manus-storage/cafe-6_a179fef5.jpg", portraitAlt: "Ambiance de service au café" },
-  { name: "شناب", latin: "Chnab", role: "Le voisin imprévisible", note: "Un moteur de friction, de malice et de rebond comique.", bio: "Chnab ne vient jamais seulement prendre un café. Il arrive avec une théorie, un service à demander ou une version très personnelle des faits. Ses plans commencent souvent par une bonne intention et se terminent avec tout le quartier impliqué. Il est imprévisible, mais rarement méchant : derrière la provocation se cache un besoin de rester indispensable à la vie du café.", portrait: "/manus-storage/cafe-5_06abfbd0.jpg", portraitAlt: "Détail d’ambiance de quartier" },
-  { name: "الحلاق", latin: "Le coiffeur", role: "La boutique d’à côté", note: "Les nouvelles circulent plus vite que les ciseaux.", bio: "Le coiffeur est installé à quelques pas du bistrot, ce qui lui donne une vue privilégiée sur les entrées, les sorties et les changements de ton. Il écoute sans en avoir l’air et reformule les histoires avec une élégance qui les rend toujours un peu plus grandes. Sa boutique est un poste d’observation, mais aussi un lieu où les personnages viennent chercher un conseil qu’ils n’osent pas demander au café.", portrait: "/manus-storage/cafe-2_e2363172.jpg", portraitAlt: "Décor rétro de la boutique voisine" },
-  { name: "الشيخين", latin: "Les deux anciens", role: "La mémoire du quartier", note: "Un duo de sagesse, de contradiction et de commentaires.", bio: "Les deux anciens ne sont d’accord sur presque rien, sauf sur le fait qu’ils étaient là avant tout le monde. Ils se répondent par proverbes, souvenirs et petites corrections historiques. Leur présence donne au quartier une profondeur affective : ils rappellent ce qui a changé, ce qui revient toujours et pourquoi une dispute autour d’un jeu de cartes peut parfois raconter toute une époque.", portrait: "/manus-storage/research-ds_269c260c.jpg", portraitAlt: "Image de recherche et de mémoire" },
-  { name: "الاسكافي / الملاخ", latin: "Le cordonnier", role: "L’artisan", note: "Un point d’ancrage dans la rue et les conversations.", bio: "Le cordonnier répare les semelles avec une patience qui contraste avec l’agitation du café. Il parle peu, mais ses phrases restent. Son établi devient un lieu de confidence pour ceux qui préfèrent raconter leur vie en regardant leurs mains travailler. Il représente la continuité du quartier : le geste ancien, la matière, l’objet que l’on choisit de réparer plutôt que de jeter.", portrait: "/manus-storage/cordonnier_3719e4f9.jpg", portraitAlt: "Portrait 3D du cordonnier" },
-  { name: "الشلواش · هناني · قعبوط", latin: "Les habitués", role: "La bande du café", note: "Des tempéraments qui font varier l’énergie de chaque épisode.", bio: "Chelouach, Hanani et Qabbut forment un trio à géométrie variable. Selon les jours, ils sont commentateurs, arbitres, témoins ou responsables du problème. Ils partagent une table, mais pas toujours la même version des événements. Leur force est collective : dès qu’un personnage cherche à quitter le café discrètement, trois voix s’élèvent pour lui demander des comptes.", portrait: "/manus-storage/cafe-10_16f3c7ac.jpg", portraitAlt: "Ambiance de groupe dans le café" },
+  { name: "زيقومار", latin: "Zigomar", role: "Le patron du café", note: "Le centre de gravité du quartier et de ses histoires.", bio: "Zigomar tient son café comme on tient une petite république : avec une mémoire précise, un sens aigu de l’hospitalité et une règle tacite, celle de laisser chacun finir son histoire. Il connaît les familles, les habitudes et les silences. Son autorité n’est jamais spectaculaire ; elle passe par un regard, un verre de thé posé au bon moment ou une phrase qui remet tout le monde autour de la même table.", portrait: publicAsset("assets/cafe-jean.webp"), portraitAlt: "Visuel d’ambiance du café de Zigomar" },
+  { name: "protagoniste", latin: "Le protagoniste", role: "Le regard qui arrive", note: "Un personnage-passeur pour entrer dans la vie de la communauté.", bio: "Le protagoniste découvre la houma par le café et comprend vite qu’il n’existe pas de simple spectateur. Chaque question ouvre une porte, chaque maladresse devient une aventure. Son regard permet au public d’entrer dans ce monde sans l’expliquer lourdement : il écoute, observe, se trompe parfois et finit par trouver sa place parmi les habitués.", portrait: publicAsset("assets/old-photo.jpg"), portraitAlt: "Image de mémoire pour le protagoniste" },
+  { name: "حوسين", latin: "Houssin", role: "Le serveur", note: "Il connaît les habitudes, les secrets et les commandes de chacun.", bio: "Houssin est le premier à entendre les nouvelles et le dernier à oublier une commande. Il traverse la salle avec son plateau, son humour rapide et une capacité presque magique à apparaître au moment où une conversation devient intéressante. Il sait qui se dispute, qui revient et qui prétend ne pas écouter.", portrait: publicAsset("assets/cafe-6.jpg"), portraitAlt: "Ambiance de service au café" },
+  { name: "شناب", latin: "Chnab", role: "Le voisin imprévisible", note: "Un moteur de friction, de malice et de rebond comique.", bio: "Chnab ne vient jamais seulement prendre un café. Il arrive avec une théorie, un service à demander ou une version très personnelle des faits. Ses plans commencent souvent par une bonne intention et se terminent avec tout le quartier impliqué. Il est imprévisible, mais rarement méchant : derrière la provocation se cache un besoin de rester indispensable à la vie du café.", portrait: publicAsset("assets/cafe-5.jpg"), portraitAlt: "Détail d’ambiance de quartier" },
+  { name: "الحلاق", latin: "Le coiffeur", role: "La boutique d’à côté", note: "Les nouvelles circulent plus vite que les ciseaux.", bio: "Le coiffeur est installé à quelques pas du bistrot, ce qui lui donne une vue privilégiée sur les entrées, les sorties et les changements de ton. Il écoute sans en avoir l’air et reformule les histoires avec une élégance qui les rend toujours un peu plus grandes. Sa boutique est un poste d’observation, mais aussi un lieu où les personnages viennent chercher un conseil qu’ils n’osent pas demander au café.", portrait: publicAsset("assets/cafe-2.jpg"), portraitAlt: "Décor rétro de la boutique voisine" },
+  { name: "الشيخين", latin: "Les deux anciens", role: "La mémoire du quartier", note: "Un duo de sagesse, de contradiction et de commentaires.", bio: "Les deux anciens ne sont d’accord sur presque rien, sauf sur le fait qu’ils étaient là avant tout le monde. Ils se répondent par proverbes, souvenirs et petites corrections historiques. Leur présence donne au quartier une profondeur affective : ils rappellent ce qui a changé, ce qui revient toujours et pourquoi une dispute autour d’un jeu de cartes peut parfois raconter toute une époque.", portrait: publicAsset("assets/research-ds.jpg"), portraitAlt: "Image de recherche et de mémoire" },
+  { name: "الاسكافي / الملاخ", latin: "Le cordonnier", role: "L’artisan", note: "Un point d’ancrage dans la rue et les conversations.", bio: "Le cordonnier répare les semelles avec une patience qui contraste avec l’agitation du café. Il parle peu, mais ses phrases restent. Son établi devient un lieu de confidence pour ceux qui préfèrent raconter leur vie en regardant leurs mains travailler. Il représente la continuité du quartier : le geste ancien, la matière, l’objet que l’on choisit de réparer plutôt que de jeter.", portrait: publicAsset("assets/cordonnier.jpg"), portraitAlt: "Portrait 3D du cordonnier" },
+  { name: "الشلواش · هناني · قعبوط", latin: "Les habitués", role: "La bande du café", note: "Des tempéraments qui font varier l’énergie de chaque épisode.", bio: "Chelouach, Hanani et Qabbut forment un trio à géométrie variable. Selon les jours, ils sont commentateurs, arbitres, témoins ou responsables du problème. Ils partagent une table, mais pas toujours la même version des événements. Leur force est collective : dès qu’un personnage cherche à quitter le café discrètement, trois voix s’élèvent pour lui demander des comptes.", portrait: publicAsset("assets/cafe-10.jpg"), portraitAlt: "Ambiance de groupe dans le café" },
 ];
 
 const places = [
@@ -40,12 +41,12 @@ const episodeSlots = Array.from({ length: 30 }, (_, index) => ({
 }));
 
 const gallery = [
-  { src: "/manus-storage/cafe-1_dfbfc629.bmp", alt: "Image d’ambiance du café", className: "md:col-span-2 md:row-span-2" },
-  { src: "/manus-storage/cafe-2_e2363172.jpg", alt: "Décor de café rétro" },
-  { src: "/manus-storage/cafe-5_06abfbd0.jpg", alt: "Détail d’un lieu de quartier" },
-  { src: "/manus-storage/cafe-6_a179fef5.jpg", alt: "Ambiance populaire et conviviale" },
-  { src: "/manus-storage/nostalgic-table_c6f62d50.jpg", alt: "Table nostalgique" },
-  { src: "/manus-storage/old-photo_06b62de2.jpg", alt: "Mémoire et époque" },
+  { src: publicAsset("assets/cafe-1.bmp"), alt: "Image d’ambiance du café", className: "md:col-span-2 md:row-span-2" },
+  { src: publicAsset("assets/cafe-2.jpg"), alt: "Décor de café rétro" },
+  { src: publicAsset("assets/cafe-5.jpg"), alt: "Détail d’un lieu de quartier" },
+  { src: publicAsset("assets/cafe-6.jpg"), alt: "Ambiance populaire et conviviale" },
+  { src: publicAsset("assets/nostalgic-table.jpg"), alt: "Table nostalgique" },
+  { src: publicAsset("assets/old-photo.jpg"), alt: "Mémoire et époque" },
 ];
 
 export default function Bistrot() {
@@ -57,7 +58,7 @@ export default function Bistrot() {
       <header className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="container flex items-center justify-between py-3">
           <Link href="/" className="flex items-center gap-3">
-            <img src="/manus-storage/zigomar-fm-official-logo_b96cd22a.jpg" alt="Logo Radio Zigomar" className="h-11 w-11 rounded-full object-cover ring-1 ring-primary/50" />
+            <img src={publicAsset("assets/zigomar-logo.jpg")} alt="Logo Radio Zigomar" className="h-11 w-11 rounded-full object-cover ring-1 ring-primary/50" />
             <div>
               <p className="text-sm font-bold text-primary">ZIGOMAR</p>
               <p className="text-[11px] text-muted-foreground">Le Bistrot · projet de sitcom</p>
@@ -79,7 +80,7 @@ export default function Bistrot() {
       <main>
         <section className="relative isolate min-h-[680px] overflow-hidden px-6 pb-24 pt-36 md:pt-48">
           <div className="absolute inset-0 -z-20 bg-[#101018]" />
-          <img src="/manus-storage/nostalgic-table_c6f62d50.jpg" alt="Table nostalgique du bistrot" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30 grayscale-[15%]" />
+          <img src={publicAsset("assets/nostalgic-table.jpg")} alt="Table nostalgique du bistrot" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30 grayscale-[15%]" />
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_25%,rgba(239,159,48,0.32),transparent_34%),linear-gradient(90deg,#101018_8%,rgba(16,16,24,0.82)_45%,rgba(16,16,24,0.34))]" />
           <div className="container relative">
             <div className="max-w-4xl">
@@ -115,7 +116,7 @@ export default function Bistrot() {
           <div className="container">
             <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
               <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-2xl shadow-black/30">
-                <img src="/manus-storage/cafe-illustration_5fd35a6d.png" alt="Illustration du Bistrot de Zigomar" className="h-72 w-full object-cover md:h-96" />
+                <img src={publicAsset("assets/cafe-illustration.png")} alt="Illustration du Bistrot de Zigomar" className="h-72 w-full object-cover md:h-96" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-20"><p className="text-sm text-white/75">Un décor de fiction nourri par la mémoire des cafés de quartier.</p></div>
               </div>
               <div>

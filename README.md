@@ -28,7 +28,7 @@ pnpm build
 
 ### Version frontend statique GitHub Pages
 
-Le workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) construit et publie automatiquement le frontend à chaque push sur `main`. Il utilise `VITE_STATIC_SITE=true`, la base `/cafe-zigomar/`, le routage hash et les assets locaux de `client/public/assets/`.
+Le workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) construit et publie automatiquement le frontend à chaque push sur `main`. Il utilise `VITE_STATIC_SITE=true`, la base `/cafe-zigomar/`, le routage hash et les assets locaux de `client/public/assets/`. Le build statique est généré dans `docs/`, qui contient l’`index.html` et tous les fichiers nécessaires à l’affichage.
 
 Pour reproduire le build localement :
 
@@ -39,7 +39,7 @@ pnpm build:static
 
 La page publique, le lecteur radio, les métadonnées disponibles côté navigateur, l’historique local, les pochettes et la page `Le Bistrot` restent utilisables dans ce mode. Le formulaire de contact persistant, l’authentification et l’administration nécessitent la version backend ; la route statique `/admin` affiche donc une information explicative au lieu d’appeler tRPC.
 
-Dans les réglages du dépôt GitHub, sélectionner **Settings → Pages → GitHub Actions** comme source de publication. L’adresse attendue est ensuite : `https://zigomar007.github.io/cafe-zigomar/`.
+Deux méthodes sont possibles dans les réglages du dépôt GitHub : **Settings → Pages → GitHub Actions** pour utiliser le workflow, ou **Deploy from a branch → `main` → `/docs`** pour servir directement le dossier généré. L’adresse attendue est ensuite : `https://zigomar007.github.io/cafe-zigomar/`.
 
 ## Pochettes
 

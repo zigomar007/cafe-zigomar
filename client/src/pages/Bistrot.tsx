@@ -17,11 +17,11 @@ const characters = [
 ];
 
 const places = [
-  { title: "****************", french: "********", text: "................................." },
-  { title: "**************", french: "*********", text: "*************************." },
-  { title: "********", french: "***********", text: "***********************." },
-  { title: "******", french: "***************", text: "*******************." },
-  { title: "د****", french: "******", text: "********************." },
+  { title: "القهوة", french: "Le café de Zigomar", text: "Le décor principal : tables, verres, disputes, confidences et retrouvailles." },
+  { title: "الحومة", french: "La houma", text: "Le quartier vivant, avec ses passages, ses enfants et ses nouvelles du jour." },
+  { title: "دار المعلم", french: "La maison du maître", text: "Un espace plus intime, où les histoires prennent une autre profondeur." },
+  { title: "تركينة الاسكافي", french: "L’établi du cordonnier", text: "Le lieu des réparations concrètes et des discussions de travers." },
+  { title: "دكان الحلاق", french: "La boutique du coiffeur", text: "Le poste d’observation idéal pour les rumeurs et les retournements." },
 ];
 
 const franchise = [

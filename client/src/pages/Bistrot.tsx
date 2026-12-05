@@ -6,9 +6,9 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const characters = [
-  { name: "زيقومار", latin: "Zigomar", role: "Le patron du café", note: ".......................", portrait: publicAsset("assets/cafe-jean.webp"), portraitAlt: "..................." },
-  { name: "protagoniste", latin: "Le protagoniste", role: "Le regard qui arrive", note: "...................", bio: ".......................", portrait: publicAsset("assets/old-photo.jpg"), portraitAlt: "Image de mémoire pour le protagoniste" },
-  { name: "حوسين", latin: "Houssin", role: "Le serveur", note: "..................", bio: ".......................", portrait: publicAsset("assets/cafe-6.jpg"), portraitAlt: "Ambiance de service au café" },
+  { name: "*******", latin: "*****", role: "*********", note: ".......................", portrait: publicAsset("assets/cafe-jean.webp"), portraitAlt: "..................." },
+  { name: "******", latin: "Le ***********", role: "........", note: "...................", bio: ".......................", portrait: publicAsset("assets/old-photo.jpg"), portraitAlt: "Image de mémoire pour le protagoniste" },
+  { name: "حوسين", latin: "********", role: "Le *******", note: "..................", bio: ".......................", portrait: publicAsset("assets/cafe-6.jpg"), portraitAlt: "Ambiance de service au café" },
   { name: "****", latin: "*****", role: ".............", note: "..........................", portrait: publicAsset("assets/cafe-5.jpg"), portraitAlt: "Détail d’ambiance de quartier" },
   { name: "****", latin: "Le coiffeur", role: "La boutique d’à côté", note: "...............", bio: "..........................", portrait: publicAsset("assets/cafe-2.jpg"), portraitAlt: "Décor rétro de la boutique voisine" },
   { name: "****", latin: "Les deux anciens", role: "..............", note: ".........................", portrait: publicAsset("assets/research-ds.jpg"), portraitAlt: "Image de recherche et de mémoire" },
@@ -25,13 +25,13 @@ const places = [
 ];
 
 const franchise = [
-  { label: "Comédie", text: "************************." },
-  { label: "Fantasy", text: "*********************." },
-  { label: "Dicton", text: "**************************." },
-  { label: "Tour de magie", text: "*********************." },
-  { label: "Chanson à histoire", text: "************************" },
-  { label: "Film noir & blanc", text: "************************." },
-  { label: "مشهد الحديث", text: "******************." },
+  { label: "@@@@@", text: "************************." },
+  { label: "@@@@", text: "*********************." },
+  { label: "@@@@", text: "**************************." },
+  { label: "@@@", text: "*********************." },
+  { label: "@@@@@", text: "************************" },
+  { label: "@@@@@@@@@", text: "************************." },
+  { label: "@@@@", text: "******************." },
 ];
 
 const episodeSlots = Array.from({ length: 30 }, (_, index) => ({

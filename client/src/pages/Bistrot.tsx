@@ -6,9 +6,9 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const characters = [
-  { name: "*******", latin: "*****", role: "*********", note: ".......................", portrait: publicAsset("assets/cafe-jean.webp"), portraitAlt: "..................." },
-  { name: "******", latin: "Le ***********", role: "........", note: "...................", bio: ".......................", portrait: publicAsset("assets/old-photo.jpg"), portraitAlt: "Image de mémoire pour le protagoniste" },
-  { name: "حوسين", latin: "********", role: "Le *******", note: "..................", bio: ".......................", portrait: publicAsset("assets/cafe-6.jpg"), portraitAlt: "Ambiance de service au café" },
+  { name: "زيقومار", latin: "Zigomar", role: "Le patron du café", note: ".......................", portrait: publicAsset("assets/cafe-jean.webp"), portraitAlt: "..................." },
+  { name: "protagoniste", latin: "Le protagoniste", role: "Le regard qui arrive", note: "...................", bio: ".......................", portrait: publicAsset("assets/old-photo.jpg"), portraitAlt: "Image de mémoire pour le protagoniste" },
+  { name: "حوسين", latin: "Houssin", role: "Le serveur", note: "..................", bio: ".......................", portrait: publicAsset("assets/cafe-6.jpg"), portraitAlt: "Ambiance de service au café" },
   { name: "****", latin: "*****", role: ".............", note: "..........................", portrait: publicAsset("assets/cafe-5.jpg"), portraitAlt: "Détail d’ambiance de quartier" },
   { name: "****", latin: "Le coiffeur", role: "La boutique d’à côté", note: "...............", bio: "..........................", portrait: publicAsset("assets/cafe-2.jpg"), portraitAlt: "Décor rétro de la boutique voisine" },
   { name: "****", latin: "Les deux anciens", role: "..............", note: ".........................", portrait: publicAsset("assets/research-ds.jpg"), portraitAlt: "Image de recherche et de mémoire" },
@@ -26,12 +26,12 @@ const places = [
 
 const franchise = [
   { label: "Comédie", text: "************************." },
-  { label: "@@@@", text: "*********************." },
-  { label: "@@@@", text: "**************************." },
-  { label: "@@@", text: "*********************." },
-  { label: "@@@@@", text: "************************" },
-  { label: "@@@@@@@@@", text: "************************." },
-  { label: "@@@@", text: "******************." },
+  { label: "Fantasy", text: "*********************." },
+  { label: "Dicton", text: "**************************." },
+  { label: "Tour de magie", text: "*********************." },
+  { label: "Chanson à histoire", text: "************************" },
+  { label: "Film noir & blanc", text: "************************." },
+  { label: "مشهد الحديث", text: "******************." },
 ];
 
 const episodeSlots = Array.from({ length: 30 }, (_, index) => ({
@@ -90,8 +90,8 @@ export default function Bistrot() {
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.32em] text-primary">Projet d’écriture · sitcom de quartier</p>
               <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.7fr]">
                 <div>
-                  <h1 dir="rtl" className="text-5xl font-black leading-none text-[#fff4dc] md:text-8xl"> مرحبا بكم </h1>
-                  <p className="mt-5 max-w-2xl text-2xl font-semibold text-[#f0b86a] md:text-4xl"> Le café </p>
+                  <h1 dir="rtl" className="text-5xl font-black leading-none text-[#fff4dc] md:text-8xl">صحة شريبتكم !</h1>
+                  <p className="mt-5 max-w-2xl text-2xl font-semibold text-[#f0b86a] md:text-4xl">Le Bistrot de Zigomar</p>
                   <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
                     **************.
                   </p>

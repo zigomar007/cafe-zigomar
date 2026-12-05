@@ -90,8 +90,8 @@ export default function Bistrot() {
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.32em] text-primary">Projet d’écriture · sitcom de quartier</p>
               <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.7fr]">
                 <div>
-                  <h1 dir="rtl" className="text-5xl font-black leading-none text-[#fff4dc] md:text-8xl">مرحبا بكم !</h1>
-                  <p className="mt-5 max-w-2xl text-2xl font-semibold text-[#f0b86a] md:text-4xl">Le café</p>
+                  <h1 dir="rtl" className="text-5xl font-black leading-none text-[#fff4dc] md:text-8xl"> مرحبا بكم </h1>
+                  <p className="mt-5 max-w-2xl text-2xl font-semibold text-[#f0b86a] md:text-4xl"> Le café </p>
                   <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
                     **************.
                   </p>

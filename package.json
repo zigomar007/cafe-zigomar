@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
-    "build:static": "VITE_STATIC_SITE=true vite build"
+    "build:static": "VITE_STATIC_SITE=true vite build && rm -rf docs/pochettes && cp -R pochettes docs/pochettes"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",
